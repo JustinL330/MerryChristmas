@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas — Pure WebGL2 GLSL Shader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #010206;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f0f9ff;
+      user-select: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    .nav-bar {
+      position: fixed; top: 18px; left: 18px;
+      display: flex; gap: 8px; z-index: 10;
+    }
+    .btn {
+      appearance: none; text-decoration: none;
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      background: rgba(8, 16, 36, 0.58);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: rgba(240, 249, 255, 0.9);
+      font-size: 13px; padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; transition: all 0.22s ease;
+    }
+    .btn:hover, .btn.active {
+      background: rgba(129, 140, 248, 0.28);
+      border-color: rgba(224, 242, 254, 0.7);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.35);
+    }
+
+    .title-wrap {
+      position: fixed; left: 50%; bottom: clamp(20px, 4.5vh, 46px);
+      transform: translateX(-50%); pointer-events: none; z-index: 5;
+    }
+    .merry-title {
+      font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", "Apple Chancery", cursive, Georgia, serif;
+      font-style: italic; font-weight: 600;
+      font-size: clamp(36px, 6vw, 66px);
+      color: #f8fafc; white-space: nowrap; letter-spacing: 1.5px;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.95),
+        0 0 28px rgba(125, 211, 252, 0.85),
+        0 0 54px rgba(167, 139, 250, 0.6);
+    }
+
+    .hint {
+      position: fixed; left: 18px; bottom: 16px;
+      font-size: 12px; color: rgba(186, 230, 253, 0.48);
+      pointer-events: none; z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <nav class="nav-bar">
+    <a class="btn" href="../index.html">Canvas 2D</a>
+    <a class="btn" href="../webgl/index.html">WebGL Three.js</a>
+    <a class="btn active" href="./index.html">Pure GLSL</a>
+  </nav>
+
+  <div class="title-wrap">
+    <div class="merry-title">Merry Christmas</div>
+  </div>
+
+  <div class="hint">零依赖纯 WebGL2 GLSL 体积光着色器 · 拖动旋转视角</div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("glcanvas");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      if (!gl) {
+        document.body.innerHTML = "<p style='color:#fff;padding:40px;text-align:center'>WebGL is not supported in this browser.</p>";
+        return;
+      }
+
+      const vsSource = `
+        attribute vec2 aPos;
+        void main() {
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `
+        precision highp float;
+
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform float uYaw;
+
+        #define PI 3.14159265359
+        #define TAU 6.28318530718
+
+        mat2 rot(float a) {
+          float c = cos(a), s = sin(a);
+          return mat2(c, -s, s, c);
+        }
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        // Procedural twinkling starfield & falling snow
+        vec3 starSnow(vec2 uv, float t) {
+          vec3 col = vec3(0.0);
+          for (float layer = 0.0; layer < 3.0; layer++) {
+            float scale = 14.0 + layer * 10.0;
+            vec2 gv = uv * scale;
+            gv.y += t * (0.45 + layer * 0.35);
+            gv.x += sin(t * 0.6 + layer * 2.0) * 0.4;
+            vec2 id = floor(gv);
+            vec2 f = fract(gv) - 0.5;
+            float n = hash21(id + layer * 17.3);
+            if (n > 0.82) {
+              vec2 off = vec2(hash21(id + 1.7) - 0.5, hash21(id + 9.3) - 0.5) * 0.7;
+              float d = length(f - off);
+              float tw = 0.5 + 0.5 * sin(t * (2.0 + n * 4.0) + n * 40.0);
+              float pt = smoothstep(0.11, 0.01, d) * tw;
+              vec3 c = mix(vec3(0.7, 0.9, 1.0), vec3(1.0, 0.95, 0.85), fract(n * 19.0));
+              col += c * pt * (0.45 + 0.2 * layer);
+            }
+          }
+          return col;
+        }
+
+        void main() {
+          vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+          float t = uTime;
+
+          // Deep cosmic obsidian background
+          vec3 col = mix(vec3(0.006, 0.012, 0.03), vec3(0.03, 0.07, 0.16), exp(-length(uv) * 2.2));
+          col += starSnow(uv, t);
+
+          // Camera ray setup
+          vec3 ro = vec3(0.0, 0.12, -3.55);
+          vec3 rd = normalize(vec3(uv.x, uv.y, 1.65));
+
+          // Orbit camera around Y
+          float yaw = t * 0.35 + uYaw;
+          ro.xz *= rot(yaw);
+          rd.xz *= rot(yaw);
+
+          // Volumetric raymarch through the Cosmic + Icy Particle Tree & Galaxy Rings
+          float dist = 0.6;
+          vec3 acc = vec3(0.0);
+
+          for (int i = 0; i < 68; i++) {
+            vec3 p = ro + rd * dist;
+
+            // 1. Galactic Concentric Base Rings at y = -1.05 (Video 1)
+            float dyBase = abs(p.y + 1.05);
+            float rBase = length(p.xz);
+            if (dyBase < 0.14 && rBase < 1.95) {
+              float rings = 0.5 + 0.5 * sin(rBase * 22.0 - t * 2.5);
+              float disk = exp(-dyBase * 34.0) * exp(-abs(rBase - 0.85) * 2.2) * (0.35 + 0.65 * rings);
+              vec3 ringCol = mix(vec3(0.35, 0.78, 1.0), vec3(0.75, 0.52, 1.0), 0.5 + 0.5 * sin(rBase * 5.0 + t));
+              acc += ringCol * disk * 0.055;
+            }
+
+            // 2. Layered 3D Holographic Cone Tree (y in [-0.95, 1.05])
+            float hNorm = (1.05 - p.y) / 2.0; // 0 at apex, 1 at bottom
+            if (hNorm > 0.0 && hNorm < 1.02) {
+              float tierMod = 0.82 + 0.18 * pow(sin(hNorm * 7.5 * TAU), 2.0);
+              float coneR = (0.04 + 0.92 * pow(hNorm, 1.04)) * tierMod;
+              float r = length(p.xz);
+              float ang = atan(p.z, p.x);
+
+              // Volumetric icy particle shell & sparkling core
+              float shell = exp(-abs(r - coneR * 0.82) * 14.0) + 0.45 * exp(-r * 7.0);
+              float sparkle = pow(max(0.0, sin(ang * 18.0 + hNorm * 45.0 - t * 2.2) * cos(p.y * 38.0 + ang * 7.0)), 4.0);
+
+              vec3 icy = mix(vec3(0.22, 0.74, 0.98), vec3(0.92, 0.98, 1.0), exp(-r * 2.8));
+              vec3 aurora = mix(vec3(0.76, 0.52, 0.99), vec3(0.99, 0.88, 0.52), 0.5 + 0.5 * sin(hNorm * 10.0 - t));
+              vec3 treeCol = mix(icy, aurora, 0.25 + 0.25 * sin(ang * 2.0 + t));
+
+              acc += treeCol * shell * (0.018 + 0.085 * sparkle);
+
+              // 3. Primary Iconic Glowing White-Cyan 3D Helix Ribbon (Video 2)
+              float spiralPhase1 = fract((ang / TAU) + hNorm * 5.4 - t * 0.12);
+              float dPhase1 = min(spiralPhase1, 1.0 - spiralPhase1);
+              float dHelix1 = length(vec2(r - (coneR * 1.06 + 0.03), dPhase1 * 0.34));
+              float ribbon1 = exp(-dHelix1 * 48.0);
+              acc += vec3(0.85, 0.97, 1.0) * ribbon1 * 0.16;
+
+              // 4. Secondary Aurora Violet-Gold Spiral Filament (Video 1)
+              float spiralPhase2 = fract((ang / TAU) + hNorm * 4.8 + 0.5 + t * 0.09);
+              float dPhase2 = min(spiralPhase2, 1.0 - spiralPhase2);
+              float dHelix2 = length(vec2(r - (coneR * 0.98), dPhase2 * 0.36));
+              float ribbon2 = exp(-dHelix2 * 44.0);
+              acc += aurora * ribbon2 * 0.09;
+            }
+
+            // 5. Fused Apex: Iridescent Crystal Orb (Video 1) + 6-Ray Snowflake Glow (Video 2)
+            vec3 topPos = p - vec3(0.0, 1.24, 0.0);
+            float dOrb = length(topPos);
+            if (dOrb < 0.45) {
+              // Iridescent Fresnel shell
+              float orbRim = exp(-abs(dOrb - 0.17) * 52.0);
+              vec3 orbCol = mix(vec3(0.5, 0.85, 1.0), vec3(0.85, 0.55, 1.0), 0.5 + 0.5 * sin(topPos.y * 18.0 + t * 2.0));
+              acc += orbCol * orbRim * 0.16;
+              // Blinding diamond core
+              acc += vec3(1.0, 0.98, 0.95) * exp(-dOrb * 16.0) * 0.18;
+            }
+
+            dist += 0.082;
+            if (dist > 6.2) break;
+          }
+
+          col += acc;
+
+          // Screen-space 6-point Snowflake Flare & Anamorphic Lens Flare at Apex
+          vec2 apexScreen = uv - vec2(0.0, 0.36);
+          float rApex = length(apexScreen);
+          float aApex = atan(apexScreen.y, apexScreen.x) + t * 0.25;
+          float sixRays = pow(abs(cos(aApex * 3.0)), 14.0) * exp(-rApex * 11.0);
+          float anamorphic = exp(-abs(apexScreen.y) * 95.0) * exp(-abs(apexScreen.x) * 3.2);
+          col += vec3(0.95, 0.98, 1.0) * sixRays * 0.95;
+          col += mix(vec3(0.75, 0.55, 1.0), vec3(0.6, 0.9, 1.0), 0.5 + 0.5 * sin(apexScreen.x * 12.0)) * anamorphic * 0.75;
+
+          // ACES-like filmic tone mapping
+          col = col / (col + vec3(0.85));
+          col = pow(col, vec3(0.92));
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, "uRes");
+      const uTime = gl.getUniformLocation(prog, "uTime");
+      const uYaw = gl.getUniformLocation(prog, "uYaw");
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      let yaw = 0, drag = false, lastX = 0;
+      canvas.addEventListener("pointerdown", (e) => { drag = true; lastX = e.clientX; });
+      window.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        yaw += (e.clientX - lastX) * 0.008;
+        lastX = e.clientX;
+      });
+      window.addEventListener("pointerup", () => { drag = false; });
+
+      const t0 = performance.now();
+      function loop() {
+        requestAnimationFrame(loop);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, (performance.now() - t0) / 1000);
+        gl.uniform1f(uYaw, yaw);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>

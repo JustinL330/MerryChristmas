@@ -30,6 +30,14 @@
       cursor: grabbing;
     }
 
+    .nav-bar {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
     .controls {
       position: fixed;
       top: 18px;
@@ -42,6 +50,7 @@
     }
     .btn {
       appearance: none;
+      text-decoration: none;
       border: 1px solid rgba(186, 230, 253, 0.26);
       background: rgba(8, 16, 34, 0.56);
       backdrop-filter: blur(12px);
@@ -56,7 +65,7 @@
       align-items: center;
       gap: 5px;
     }
-    .btn:hover {
+    .btn:hover, .btn.active {
       background: rgba(129, 140, 248, 0.26);
       border-color: rgba(224, 242, 254, 0.65);
       color: #ffffff;
@@ -113,6 +122,12 @@
 </head>
 <body>
   <canvas id="scene"></canvas>
+
+  <nav class="nav-bar">
+    <a class="btn active" href="./index.html">Canvas 2D</a>
+    <a class="btn" href="./webgl/index.html">WebGL Three.js</a>
+    <a class="btn" href="./shader/index.html">Pure GLSL</a>
+  </nav>
 
   <div class="controls">
     <button class="btn" id="themeBtn" title="切换视觉风格">✦ 融合极光</button>
