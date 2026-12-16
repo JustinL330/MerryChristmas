@@ -1,0 +1,723 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" role="img" aria-label="Animated Christmas Tree">
+  <defs>
+    <!-- Night Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050b18" />
+      <stop offset="45%" stop-color="#0b1a36" />
+      <stop offset="80%" stop-color="#132b52" />
+      <stop offset="100%" stop-color="#1c3b66" />
+    </linearGradient>
+
+    <!-- Aurora / Ambient Tree Glow -->
+    <radialGradient id="treeAura" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#38b2ac" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#0b1a36" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Star Halo Glow -->
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#ffd15c" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Snow Ground Gradients -->
+    <linearGradient id="snowBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c9dcf2" />
+      <stop offset="100%" stop-color="#8baad0" />
+    </linearGradient>
+    <linearGradient id="snowFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f9ff" />
+      <stop offset="55%" stop-color="#dbeafe" />
+      <stop offset="100%" stop-color="#b4cde9" />
+    </linearGradient>
+    <radialGradient id="snowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#ffd275" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffd275" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Tree Foliage Gradients -->
+    <linearGradient id="pineTier1" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#196b4d" />
+      <stop offset="50%" stop-color="#0f4c3a" />
+      <stop offset="100%" stop-color="#072b22" />
+    </linearGradient>
+    <linearGradient id="pineTier2" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#1f7a56" />
+      <stop offset="55%" stop-color="#11543f" />
+      <stop offset="100%" stop-color="#083026" />
+    </linearGradient>
+    <linearGradient id="pineTier3" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#258a61" />
+      <stop offset="55%" stop-color="#145e46" />
+      <stop offset="100%" stop-color="#0a372a" />
+    </linearGradient>
+    <linearGradient id="pineTier4" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#2d9d6e" />
+      <stop offset="55%" stop-color="#186b4f" />
+      <stop offset="100%" stop-color="#0c3f30" />
+    </linearGradient>
+    <linearGradient id="pineTier5" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#38b27e" />
+      <stop offset="60%" stop-color="#1d7a5a" />
+      <stop offset="100%" stop-color="#0f4937" />
+    </linearGradient>
+
+    <!-- Trunk Gradient -->
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3e2214" />
+      <stop offset="35%" stop-color="#6b3e26" />
+      <stop offset="70%" stop-color="#4e2b19" />
+      <stop offset="100%" stop-color="#2c170d" />
+    </linearGradient>
+
+    <!-- Gold Star & Text Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7c2" />
+      <stop offset="40%" stop-color="#ffd452" />
+      <stop offset="75%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Garland Gradient -->
+    <linearGradient id="garlandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="25%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="75%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Ornament Gradients -->
+    <radialGradient id="ornRed" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ff8a8a" />
+      <stop offset="35%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </radialGradient>
+    <radialGradient id="ornGold" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fef9c3" />
+      <stop offset="40%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#92400e" />
+    </radialGradient>
+    <radialGradient id="ornBlue" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="40%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </radialGradient>
+    <radialGradient id="ornPink" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fbcfe8" />
+      <stop offset="40%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#831843" />
+    </radialGradient>
+    <radialGradient id="ornSilver" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+
+    <!-- Glow Filters -->
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="strongGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="textGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    /* Twinkling Sky Stars */
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .sky-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 3.2s ease-in-out infinite;
+    }
+    .sky-star.s2 { animation-duration: 2.4s; animation-delay: -0.9s; }
+    .sky-star.s3 { animation-duration: 4.1s; animation-delay: -2.1s; }
+    .sky-star.s4 { animation-duration: 2.9s; animation-delay: -1.5s; }
+
+    /* Topper Star Pulse & Ray Rotation */
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes raySpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .star-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: haloPulse 3s ease-in-out infinite;
+    }
+    .star-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: raySpin 28s linear infinite;
+    }
+
+    /* Fairy Lights Twinkle Groups */
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 0.35; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbGlow 2.2s ease-in-out infinite;
+    }
+    .b1 { animation-duration: 1.9s; animation-delay: 0s; }
+    .b2 { animation-duration: 2.4s; animation-delay: -0.6s; }
+    .b3 { animation-duration: 2.8s; animation-delay: -1.3s; }
+    .b4 { animation-duration: 2.1s; animation-delay: -1.8s; }
+    .b5 { animation-duration: 3.1s; animation-delay: -0.9s; }
+
+    /* Garland Shimmer */
+    @keyframes garlandFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -48; }
+    }
+    .garland-sparkle {
+      stroke-dasharray: 2 14;
+      animation: garlandFlow 3.5s linear infinite;
+    }
+
+    /* Gentle Ornament Sway */
+    @keyframes ornamentSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .orn {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: ornamentSway 4.2s ease-in-out infinite;
+    }
+    .orn-alt {
+      animation-duration: 5s;
+      animation-delay: -1.8s;
+    }
+
+    /* Snowfall Layers */
+    @keyframes snowFallSlow {
+      0% { transform: translate(0px, -900px); }
+      50% { transform: translate(18px, 0px); }
+      100% { transform: translate(0px, 900px); }
+    }
+    @keyframes snowFallMid {
+      0% { transform: translate(0px, -900px); }
+      50% { transform: translate(-26px, 0px); }
+      100% { transform: translate(0px, 900px); }
+    }
+    @keyframes snowFallFast {
+      0% { transform: translate(0px, -900px); }
+      50% { transform: translate(32px, 0px); }
+      100% { transform: translate(0px, 900px); }
+    }
+    .snow-layer-1 { animation: snowFallSlow 18s linear infinite; }
+    .snow-layer-1b { animation: snowFallSlow 18s linear infinite; animation-delay: -9s; }
+    .snow-layer-2 { animation: snowFallMid 13s linear infinite; }
+    .snow-layer-2b { animation: snowFallMid 13s linear infinite; animation-delay: -6.5s; }
+    .snow-layer-3 { animation: snowFallFast 9.5s linear infinite; }
+    .snow-layer-3b { animation: snowFallFast 9.5s linear infinite; animation-delay: -4.75s; }
+
+    /* Title Gentle Shimmer */
+    @keyframes titleGlow {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    .title-text {
+      animation: titleGlow 3.6s ease-in-out infinite;
+    }
+  ]]></style>
+
+  <!-- 1. Night Sky Background -->
+  <rect width="800" height="900" fill="url(#skyGrad)" />
+  <ellipse cx="400" cy="430" rx="340" ry="370" fill="url(#treeAura)" />
+
+  <!-- Subtle Crescent Moon -->
+  <g transform="translate(650, 125)" opacity="0.9">
+    <circle cx="0" cy="0" r="34" fill="#fef3c7" filter="url(#softGlow)" />
+    <circle cx="14" cy="-10" r="30" fill="#08142b" />
+  </g>
+
+  <!-- 2. Background Twinkling Stars -->
+  <g fill="#fffbeb">
+    <circle class="sky-star" cx="95" cy="90" r="2.2" />
+    <circle class="sky-star s2" cx="170" cy="145" r="1.6" />
+    <circle class="sky-star s3" cx="245" cy="70" r="2.4" />
+    <circle class="sky-star s4" cx="315" cy="120" r="1.5" />
+    <circle class="sky-star s2" cx="485" cy="82" r="2.1" />
+    <circle class="sky-star s3" cx="555" cy="155" r="1.8" />
+    <circle class="sky-star" cx="725" cy="85" r="2.3" />
+    <circle class="sky-star s4" cx="740" cy="220" r="1.7" />
+    <circle class="sky-star s2" cx="68" cy="240" r="1.9" />
+    <circle class="sky-star s3" cx="140" cy="310" r="1.5" />
+    <circle class="sky-star s4" cx="685" cy="315" r="2.0" />
+    <circle class="sky-star" cx="610" cy="245" r="1.5" />
+    <circle class="sky-star s2" cx="215" cy="215" r="1.8" />
+    <circle class="sky-star s3" cx="520" cy="205" r="1.4" />
+    <circle class="sky-star s4" cx="760" cy="390" r="1.6" />
+    <circle class="sky-star" cx="52" cy="400" r="1.7" />
+    <!-- 4-point sparkle stars -->
+    <path class="sky-star s2" d="M 125,180 L 127,186 L 133,188 L 127,190 L 125,196 L 123,190 L 117,188 L 123,186 Z" />
+    <path class="sky-star s3" d="M 595,105 L 597,112 L 604,114 L 597,116 L 595,123 L 593,116 L 586,114 L 593,112 Z" />
+    <path class="sky-star s4" d="M 700,265 L 701.5,270 L 706.5,271.5 L 701.5,273 L 700,278 L 698.5,273 L 693.5,271.5 L 698.5,270 Z" />
+  </g>
+
+  <!-- 3. Distant Horizon Pine Silhouettes -->
+  <g fill="#0e2240" opacity="0.65">
+    <polygon points="40,735 72,645 104,735" />
+    <polygon points="85,738 112,670 140,738" />
+    <polygon points="125,740 162,652 198,740" />
+    <polygon points="615,735 648,658 682,735" />
+    <polygon points="665,735 705,638 745,735" />
+    <polygon points="725,738 758,668 792,738" />
+  </g>
+
+  <!-- 4. Snowy Ground Hills -->
+  <path d="M 0,735 Q 200,695 420,726 T 800,715 L 800,900 L 0,900 Z" fill="url(#snowBack)" />
+  <path d="M 0,762 Q 230,725 460,758 T 800,746 L 800,900 L 0,900 Z" fill="url(#snowFront)" />
+  <!-- Warm Light Reflection on Snow -->
+  <ellipse cx="400" cy="758" rx="245" ry="42" fill="url(#snowGlow)" />
+  <!-- Soft Tree Shadow on Snow -->
+  <ellipse cx="400" cy="755" rx="145" ry="18" fill="#1e3a5f" opacity="0.22" />
+
+  <!-- 5. Tree Trunk -->
+  <path d="M 380,655 L 420,655 L 430,750 Q 400,760 370,750 Z" fill="url(#trunkGrad)" />
+  <path d="M 392,660 L 389,748" stroke="#7c4a2e" stroke-width="2" opacity="0.45" />
+
+  <!-- 6. Christmas Tree Foliage (5 Lush Scalloped Tiers) -->
+  <!-- Tier 1 (Bottom) -->
+  <g>
+    <path d="M 400,480
+             Q 310,575 182,662
+             Q 218,682 256,668
+             Q 296,690 342,674
+             Q 400,696 458,674
+             Q 504,690 544,668
+             Q 582,682 618,662
+             Q 490,575 400,480 Z"
+          fill="url(#pineTier1)" />
+    <!-- Subtle Snow Dusting on Tier 1 Tips -->
+    <path d="M 184,660 Q 218,678 254,666 Q 222,664 198,652 Z" fill="#e2f1ff" opacity="0.55" />
+    <path d="M 262,670 Q 298,686 338,673 Q 302,672 276,664 Z" fill="#e2f1ff" opacity="0.45" />
+    <path d="M 462,673 Q 502,686 538,670 Q 524,664 498,672 Z" fill="#e2f1ff" opacity="0.45" />
+    <path d="M 546,666 Q 582,678 616,660 Q 602,652 578,664 Z" fill="#e2f1ff" opacity="0.55" />
+    <!-- Under-shadow for Tier 2 -->
+    <path d="M 235,585 Q 400,618 565,585 Q 490,545 400,520 Q 310,545 235,585 Z" fill="#041c16" opacity="0.35" />
+  </g>
+
+  <!-- Tier 2 -->
+  <g>
+    <path d="M 400,388
+             Q 320,478 214,562
+             Q 248,582 284,568
+             Q 324,588 364,574
+             Q 400,592 436,574
+             Q 476,588 516,568
+             Q 552,582 586,562
+             Q 480,478 400,388 Z"
+          fill="url(#pineTier2)" />
+    <path d="M 216,560 Q 248,578 282,566 Q 252,564 230,552 Z" fill="#e2f1ff" opacity="0.55" />
+    <path d="M 518,566 Q 552,578 584,560 Q 570,552 548,564 Z" fill="#e2f1ff" opacity="0.55" />
+    <!-- Under-shadow for Tier 3 -->
+    <path d="M 268,484 Q 400,515 532,484 Q 470,450 400,425 Q 330,450 268,484 Z" fill="#041c16" opacity="0.32" />
+  </g>
+
+  <!-- Tier 3 -->
+  <g>
+    <path d="M 400,302
+             Q 332,382 250,464
+             Q 282,482 315,468
+             Q 354,488 400,474
+             Q 446,488 485,468
+             Q 518,482 550,464
+             Q 468,382 400,302 Z"
+          fill="url(#pineTier3)" />
+    <path d="M 252,462 Q 282,478 313,466 Q 286,464 266,454 Z" fill="#e2f1ff" opacity="0.55" />
+    <path d="M 487,466 Q 518,478 548,462 Q 534,454 514,464 Z" fill="#e2f1ff" opacity="0.55" />
+    <!-- Under-shadow for Tier 4 -->
+    <path d="M 304,386 Q 400,414 496,386 Q 452,356 400,336 Q 348,356 304,386 Z" fill="#041c16" opacity="0.30" />
+  </g>
+
+  <!-- Tier 4 -->
+  <g>
+    <path d="M 400,222
+             Q 348,295 290,368
+             Q 320,384 352,372
+             Q 400,390 448,372
+             Q 480,384 510,368
+             Q 452,295 400,222 Z"
+          fill="url(#pineTier4)" />
+    <path d="M 292,366 Q 320,380 350,370 Q 324,368 306,358 Z" fill="#e2f1ff" opacity="0.58" />
+    <path d="M 450,370 Q 480,380 508,366 Q 494,358 476,368 Z" fill="#e2f1ff" opacity="0.58" />
+    <!-- Under-shadow for Tier 5 -->
+    <path d="M 340,290 Q 400,312 460,290 Q 430,264 400,248 Q 370,264 340,290 Z" fill="#041c16" opacity="0.28" />
+  </g>
+
+  <!-- Tier 5 (Top) -->
+  <g>
+    <path d="M 400,144
+             Q 366,208 330,272
+             Q 362,288 400,276
+             Q 438,288 470,272
+             Q 434,208 400,144 Z"
+          fill="url(#pineTier5)" />
+    <path d="M 332,270 Q 360,283 386,275 Q 362,272 345,263 Z" fill="#e2f1ff" opacity="0.62" />
+    <path d="M 414,275 Q 440,283 468,270 Q 455,263 438,272 Z" fill="#e2f1ff" opacity="0.62" />
+  </g>
+
+  <!-- 7. Draped Golden Garlands -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Base Golden Ribbons -->
+    <path d="M 352,235 Q 400,266 452,252" stroke="url(#garlandGrad)" stroke-width="4.5" opacity="0.92" />
+    <path d="M 314,324 Q 396,368 492,348" stroke="url(#garlandGrad)" stroke-width="5" opacity="0.92" />
+    <path d="M 274,418 Q 395,472 532,446" stroke="url(#garlandGrad)" stroke-width="5.5" opacity="0.92" />
+    <path d="M 236,515 Q 395,578 568,546" stroke="url(#garlandGrad)" stroke-width="6" opacity="0.92" />
+    <path d="M 202,616 Q 395,685 600,646" stroke="url(#garlandGrad)" stroke-width="6.5" opacity="0.92" />
+
+    <!-- Animated Shimmer Dots Flowing Along Garlands -->
+    <path class="garland-sparkle" d="M 352,235 Q 400,266 452,252" stroke="#fffbeb" stroke-width="3" filter="url(#softGlow)" />
+    <path class="garland-sparkle" d="M 314,324 Q 396,368 492,348" stroke="#fffbeb" stroke-width="3.2" filter="url(#softGlow)" />
+    <path class="garland-sparkle" d="M 274,418 Q 395,472 532,446" stroke="#fffbeb" stroke-width="3.5" filter="url(#softGlow)" />
+    <path class="garland-sparkle" d="M 236,515 Q 395,578 568,546" stroke="#fffbeb" stroke-width="3.8" filter="url(#softGlow)" />
+    <path class="garland-sparkle" d="M 202,616 Q 395,685 600,646" stroke="#fffbeb" stroke-width="4" filter="url(#softGlow)" />
+  </g>
+
+  <!-- 8. Glossy Ornaments -->
+  <g>
+    <!-- Tier 5 -->
+    <g class="orn" transform="translate(382, 224)">
+      <rect x="-2.5" y="-11" width="5" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="9.5" fill="url(#ornRed)" />
+      <circle cx="-3" cy="-3" r="2.6" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn orn-alt" transform="translate(425, 245)">
+      <rect x="-2.5" y="-10" width="5" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="8.5" fill="url(#ornGold)" />
+      <circle cx="-2.8" cy="-2.8" r="2.3" fill="#ffffff" opacity="0.7" />
+    </g>
+
+    <!-- Tier 4 -->
+    <g class="orn orn-alt" transform="translate(345, 320)">
+      <rect x="-2.5" y="-12" width="5" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="10.5" fill="url(#ornBlue)" />
+      <circle cx="-3.5" cy="-3.5" r="3" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn" transform="translate(404, 336)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="11.5" fill="url(#ornRed)" />
+      <circle cx="-3.5" cy="-3.5" r="3.2" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn orn-alt" transform="translate(462, 342)">
+      <rect x="-2.5" y="-11" width="5" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="9.5" fill="url(#ornPink)" />
+      <circle cx="-3" cy="-3" r="2.6" fill="#ffffff" opacity="0.65" />
+    </g>
+
+    <!-- Tier 3 -->
+    <g class="orn" transform="translate(308, 424)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="11.5" fill="url(#ornGold)" />
+      <circle cx="-3.5" cy="-3.5" r="3.2" fill="#ffffff" opacity="0.7" />
+    </g>
+    <g class="orn orn-alt" transform="translate(372, 442)">
+      <rect x="-3" y="-14" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="12.5" fill="url(#ornPink)" />
+      <circle cx="-4" cy="-4" r="3.5" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn" transform="translate(438, 434)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="11.5" fill="url(#ornSilver)" />
+      <circle cx="-3.5" cy="-3.5" r="3.2" fill="#ffffff" opacity="0.8" />
+    </g>
+    <g class="orn orn-alt" transform="translate(502, 448)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="11.5" fill="url(#ornRed)" />
+      <circle cx="-3.5" cy="-3.5" r="3.2" fill="#ffffff" opacity="0.65" />
+    </g>
+
+    <!-- Tier 2 -->
+    <g class="orn orn-alt" transform="translate(268, 532)">
+      <rect x="-3" y="-14" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="12.5" fill="url(#ornRed)" />
+      <circle cx="-4" cy="-4" r="3.5" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn" transform="translate(338, 545)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="12" fill="url(#ornBlue)" />
+      <circle cx="-3.8" cy="-3.8" r="3.2" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn orn-alt" transform="translate(414, 558)">
+      <rect x="-3.5" y="-15" width="7" height="4.5" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="13.5" fill="url(#ornGold)" />
+      <circle cx="-4.2" cy="-4.2" r="3.8" fill="#ffffff" opacity="0.72" />
+    </g>
+    <g class="orn" transform="translate(486, 540)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="12" fill="url(#ornPink)" />
+      <circle cx="-3.8" cy="-3.8" r="3.2" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn orn-alt" transform="translate(546, 550)">
+      <rect x="-3" y="-13" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="11.5" fill="url(#ornBlue)" />
+      <circle cx="-3.5" cy="-3.5" r="3" fill="#ffffff" opacity="0.65" />
+    </g>
+
+    <!-- Tier 1 -->
+    <g class="orn" transform="translate(234, 636)">
+      <rect x="-3" y="-14" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="13" fill="url(#ornGold)" />
+      <circle cx="-4" cy="-4" r="3.6" fill="#ffffff" opacity="0.72" />
+    </g>
+    <g class="orn orn-alt" transform="translate(310, 650)">
+      <rect x="-3.5" y="-15" width="7" height="4.5" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="14" fill="url(#ornRed)" />
+      <circle cx="-4.2" cy="-4.2" r="3.8" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn" transform="translate(392, 662)">
+      <rect x="-3" y="-14" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="13" fill="url(#ornSilver)" />
+      <circle cx="-4" cy="-4" r="3.6" fill="#ffffff" opacity="0.8" />
+    </g>
+    <g class="orn orn-alt" transform="translate(474, 654)">
+      <rect x="-3.5" y="-15" width="7" height="4.5" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="14" fill="url(#ornBlue)" />
+      <circle cx="-4.2" cy="-4.2" r="3.8" fill="#ffffff" opacity="0.65" />
+    </g>
+    <g class="orn" transform="translate(556, 644)">
+      <rect x="-3" y="-14" width="6" height="4" rx="1" fill="#fde68a" />
+      <circle cx="0" cy="0" r="13" fill="url(#ornRed)" />
+      <circle cx="-4" cy="-4" r="3.6" fill="#ffffff" opacity="0.65" />
+    </g>
+  </g>
+
+  <!-- 9. Twinkling Fairy Lights -->
+  <g filter="url(#softGlow)">
+    <!-- Tier 5 Lights -->
+    <circle class="bulb b1" cx="400" cy="196" r="4.5" fill="#fef08a" />
+    <circle class="bulb b3" cx="364" cy="248" r="4.2" fill="#ff7aa2" />
+    <circle class="bulb b2" cx="438" cy="260" r="4.5" fill="#7dd3fc" />
+
+    <!-- Tier 4 Lights -->
+    <circle class="bulb b4" cx="372" cy="296" r="4.5" fill="#fef08a" />
+    <circle class="bulb b2" cx="430" cy="304" r="4.5" fill="#fda4af" />
+    <circle class="bulb b1" cx="318" cy="348" r="4.8" fill="#fef08a" />
+    <circle class="bulb b5" cx="378" cy="356" r="4.5" fill="#7dd3fc" />
+    <circle class="bulb b3" cx="442" cy="360" r="4.8" fill="#fde047" />
+    <circle class="bulb b4" cx="486" cy="356" r="4.5" fill="#ff7aa2" />
+
+    <!-- Tier 3 Lights -->
+    <circle class="bulb b2" cx="344" cy="402" r="4.8" fill="#fde047" />
+    <circle class="bulb b5" cx="412" cy="396" r="4.6" fill="#7dd3fc" />
+    <circle class="bulb b1" cx="468" cy="408" r="4.8" fill="#fef08a" />
+    <circle class="bulb b3" cx="272" cy="450" r="5" fill="#ff7aa2" />
+    <circle class="bulb b4" cx="338" cy="458" r="5" fill="#fef08a" />
+    <circle class="bulb b2" cx="406" cy="462" r="5" fill="#fda4af" />
+    <circle class="bulb b1" cx="472" cy="460" r="5" fill="#7dd3fc" />
+    <circle class="bulb b5" cx="530" cy="456" r="4.8" fill="#fde047" />
+
+    <!-- Tier 2 Lights -->
+    <circle class="bulb b4" cx="304" cy="508" r="5" fill="#7dd3fc" />
+    <circle class="bulb b1" cx="378" cy="512" r="5" fill="#fde047" />
+    <circle class="bulb b3" cx="452" cy="508" r="5" fill="#ff7aa2" />
+    <circle class="bulb b2" cx="518" cy="516" r="5" fill="#fef08a" />
+    <circle class="bulb b5" cx="234" cy="554" r="5.2" fill="#fde047" />
+    <circle class="bulb b3" cx="302" cy="560" r="5.2" fill="#fda4af" />
+    <circle class="bulb b1" cx="376" cy="564" r="5.2" fill="#fef08a" />
+    <circle class="bulb b4" cx="454" cy="562" r="5.2" fill="#7dd3fc" />
+    <circle class="bulb b2" cx="520" cy="562" r="5.2" fill="#fde047" />
+    <circle class="bulb b5" cx="570" cy="556" r="5" fill="#ff7aa2" />
+
+    <!-- Tier 1 Lights -->
+    <circle class="bulb b2" cx="270" cy="608" r="5.2" fill="#fef08a" />
+    <circle class="bulb b4" cx="348" cy="614" r="5.2" fill="#ff7aa2" />
+    <circle class="bulb b1" cx="432" cy="612" r="5.2" fill="#7dd3fc" />
+    <circle class="bulb b3" cx="514" cy="614" r="5.2" fill="#fde047" />
+    <circle class="bulb b5" cx="204" cy="654" r="5.4" fill="#7dd3fc" />
+    <circle class="bulb b1" cx="272" cy="660" r="5.4" fill="#fde047" />
+    <circle class="bulb b3" cx="352" cy="666" r="5.4" fill="#fef08a" />
+    <circle class="bulb b2" cx="434" cy="668" r="5.4" fill="#fda4af" />
+    <circle class="bulb b4" cx="516" cy="664" r="5.4" fill="#fef08a" />
+    <circle class="bulb b1" cx="596" cy="654" r="5.4" fill="#fde047" />
+  </g>
+
+  <!-- 10. Glowing Tree-Topper Star -->
+  <g transform="translate(400, 128)">
+    <!-- Pulsing Aura -->
+    <circle class="star-halo" cx="0" cy="0" r="76" fill="url(#starHalo)" />
+
+    <!-- Slowly Rotating Light Rays -->
+    <g class="star-rays" stroke="#fef08a" stroke-linecap="round" opacity="0.55">
+      <line x1="0" y1="-56" x2="0" y2="56" stroke-width="2" />
+      <line x1="-56" y1="0" x2="56" y2="0" stroke-width="2" />
+      <line x1="-38" y1="-38" x2="38" y2="38" stroke-width="1.5" />
+      <line x1="38" y1="-38" x2="-38" y2="38" stroke-width="1.5" />
+    </g>
+
+    <!-- Main 5-Point Golden Star -->
+    <polygon
+      points="0,-38 10.5,-12.5 38,-10.5 16.5,7.5 23.5,34 0,19 -23.5,34 -16.5,7.5 -38,-10.5 -10.5,-12.5"
+      fill="url(#goldGrad)"
+      stroke="#fffbeb"
+      stroke-width="1.5"
+      filter="url(#strongGlow)" />
+    <!-- Bright Inner Star Facet -->
+    <polygon
+      points="0,-22 6,-7 22,-6 9.5,4.5 13.5,19.5 0,11 -13.5,19.5 -9.5,4.5 -22,-6 -6,-7"
+      fill="#fffef0"
+      opacity="0.72" />
+  </g>
+
+  <!-- 11. Wrapped Gift Boxes Under the Tree -->
+  <!-- Left Red Gift Box -->
+  <g transform="translate(262, 710)">
+    <rect x="0" y="10" width="64" height="46" rx="4" fill="#dc2626" />
+    <rect x="-3" y="4" width="70" height="12" rx="3" fill="#ef4444" />
+    <rect x="27" y="4" width="10" height="52" fill="#fbbf24" />
+    <rect x="0" y="28" width="64" height="8" fill="#fbbf24" />
+    <!-- Bow -->
+    <path d="M 32,4 C 22,-10 10,-2 24,4 Z" fill="#fde047" />
+    <path d="M 32,4 C 42,-10 54,-2 40,4 Z" fill="#fde047" />
+    <circle cx="32" cy="4" r="3.5" fill="#f59e0b" />
+  </g>
+
+  <!-- Center-Left Teal Gift Box -->
+  <g transform="translate(334, 728)">
+    <rect x="0" y="6" width="44" height="34" rx="3" fill="#0d9488" />
+    <rect x="-2" y="2" width="48" height="9" rx="2.5" fill="#14b8a6" />
+    <rect x="18" y="2" width="8" height="38" fill="#e2e8f0" />
+    <path d="M 22,2 C 15,-8 7,-2 17,2 Z" fill="#f8fafc" />
+    <path d="M 22,2 C 29,-8 37,-2 27,2 Z" fill="#f8fafc" />
+  </g>
+
+  <!-- Right Golden Gift Box -->
+  <g transform="translate(432, 714)">
+    <rect x="0" y="10" width="62" height="44" rx="4" fill="#d97706" />
+    <rect x="-3" y="4" width="68" height="12" rx="3" fill="#f59e0b" />
+    <rect x="26" y="4" width="10" height="50" fill="#e11d48" />
+    <rect x="0" y="27" width="62" height="8" fill="#e11d48" />
+    <path d="M 31,4 C 21,-10 9,-2 23,4 Z" fill="#fb7185" />
+    <path d="M 31,4 C 41,-10 53,-2 39,4 Z" fill="#fb7185" />
+    <circle cx="31" cy="4" r="3.5" fill="#be123c" />
+  </g>
+
+  <!-- Far-Right Royal Blue Gift Box -->
+  <g transform="translate(502, 730)">
+    <rect x="0" y="6" width="44" height="32" rx="3" fill="#1d4ed8" />
+    <rect x="-2" y="2" width="48" height="9" rx="2.5" fill="#3b82f6" />
+    <rect x="18" y="2" width="8" height="36" fill="#fde047" />
+    <path d="M 22,2 C 15,-8 7,-2 17,2 Z" fill="#fef08a" />
+    <path d="M 22,2 C 29,-8 37,-2 27,2 Z" fill="#fef08a" />
+  </g>
+
+  <!-- 12. Falling Snowflakes (3 Seamless Parallax Layers) -->
+  <!-- Layer 1: Distant Small Snow -->
+  <g class="snow-layer-1" fill="#ffffff" opacity="0.55">
+    <circle cx="45" cy="60" r="2" /><circle cx="130" cy="190" r="1.8" />
+    <circle cx="220" cy="80" r="2.1" /><circle cx="310" cy="270" r="1.7" />
+    <circle cx="410" cy="110" r="2" /><circle cx="505" cy="240" r="1.8" />
+    <circle cx="600" cy="70" r="2.2" /><circle cx="695" cy="210" r="1.9" />
+    <circle cx="765" cy="130" r="2" /><circle cx="85" cy="410" r="1.8" />
+    <circle cx="185" cy="520" r="2.1" /><circle cx="280" cy="450" r="1.7" />
+    <circle cx="475" cy="490" r="2" /><circle cx="580" cy="390" r="1.8" />
+    <circle cx="670" cy="560" r="2.1" /><circle cx="745" cy="480" r="1.7" />
+    <circle cx="115" cy="720" r="2" /><circle cx="350" cy="780" r="1.8" />
+    <circle cx="545" cy="740" r="2" /><circle cx="715" cy="820" r="1.9" />
+  </g>
+  <g class="snow-layer-1b" fill="#ffffff" opacity="0.55">
+    <circle cx="65" cy="95" r="2" /><circle cx="155" cy="225" r="1.8" />
+    <circle cx="245" cy="115" r="2.1" /><circle cx="335" cy="305" r="1.7" />
+    <circle cx="435" cy="145" r="2" /><circle cx="530" cy="275" r="1.8" />
+    <circle cx="625" cy="105" r="2.2" /><circle cx="720" cy="245" r="1.9" />
+    <circle cx="780" cy="165" r="2" /><circle cx="105" cy="445" r="1.8" />
+    <circle cx="205" cy="555" r="2.1" /><circle cx="305" cy="485" r="1.7" />
+    <circle cx="495" cy="525" r="2" /><circle cx="605" cy="425" r="1.8" />
+    <circle cx="690" cy="595" r="2.1" /><circle cx="760" cy="515" r="1.7" />
+    <circle cx="140" cy="755" r="2" /><circle cx="375" cy="815" r="1.8" />
+    <circle cx="570" cy="775" r="2" /><circle cx="735" cy="855" r="1.9" />
+  </g>
+
+  <!-- Layer 2: Midground Medium Snow -->
+  <g class="snow-layer-2" fill="#f0f9ff" opacity="0.75">
+    <circle cx="95" cy="120" r="3.2" /><circle cx="205" cy="310" r="2.8" />
+    <circle cx="330" cy="165" r="3.4" /><circle cx="465" cy="60" r="3" />
+    <circle cx="575" cy="285" r="3.2" /><circle cx="685" cy="140" r="2.9" />
+    <circle cx="755" cy="350" r="3.3" /><circle cx="55" cy="510" r="3.1" />
+    <circle cx="165" cy="640" r="2.9" /><circle cx="290" cy="590" r="3.2" />
+    <circle cx="515" cy="620" r="3" /><circle cx="645" cy="500" r="3.3" />
+    <circle cx="730" cy="690" r="3.1" /><circle cx="240" cy="820" r="2.8" />
+    <circle cx="440" cy="790" r="3.2" /><circle cx="615" cy="840" r="3" />
+  </g>
+  <g class="snow-layer-2b" fill="#f0f9ff" opacity="0.75">
+    <circle cx="120" cy="160" r="3.2" /><circle cx="230" cy="350" r="2.8" />
+    <circle cx="355" cy="205" r="3.4" /><circle cx="490" cy="100" r="3" />
+    <circle cx="600" cy="325" r="3.2" /><circle cx="710" cy="180" r="2.9" />
+    <circle cx="775" cy="390" r="3.3" /><circle cx="80" cy="550" r="3.1" />
+    <circle cx="190" cy="680" r="2.9" /><circle cx="315" cy="630" r="3.2" />
+    <circle cx="540" cy="660" r="3" /><circle cx="670" cy="540" r="3.3" />
+    <circle cx="750" cy="730" r="3.1" /><circle cx="265" cy="860" r="2.8" />
+    <circle cx="465" cy="830" r="3.2" /><circle cx="640" cy="880" r="3" />
+  </g>
+
+  <!-- Layer 3: Foreground Soft Glowing Snowflakes -->
+  <g class="snow-layer-3" fill="#ffffff" opacity="0.9" filter="url(#softGlow)">
+    <circle cx="145" cy="90" r="4.5" />
+    <circle cx="385" cy="240" r="4.2" />
+    <circle cx="635" cy="180" r="4.8" />
+    <circle cx="85" cy="380" r="4.6" />
+    <circle cx="260" cy="490" r="4.3" />
+    <circle cx="555" cy="430" r="4.7" />
+    <circle cx="715" cy="570" r="4.5" />
+    <circle cx="175" cy="760" r="4.4" />
+    <circle cx="485" cy="720" r="4.6" />
+  </g>
+  <g class="snow-layer-3b" fill="#ffffff" opacity="0.9" filter="url(#softGlow)">
+    <circle cx="185" cy="140" r="4.5" />
+    <circle cx="425" cy="290" r="4.2" />
+    <circle cx="675" cy="230" r="4.8" />
+    <circle cx="125" cy="430" r="4.6" />
+    <circle cx="300" cy="540" r="4.3" />
+    <circle cx="595" cy="480" r="4.7" />
+    <circle cx="750" cy="620" r="4.5" />
+    <circle cx="215" cy="810" r="4.4" />
+    <circle cx="525" cy="770" r="4.6" />
+  </g>
+
+  <!-- 13. Festive Typography -->
+  <text
+    class="title-text"
+    x="400"
+    y="845"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="bold"
+    font-size="48"
+    letter-spacing="2.5"
+    fill="url(#goldGrad)"
+    filter="url(#textGlow)">
+    Merry Christmas
+  </text>
+</svg>
