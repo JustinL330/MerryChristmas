@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas — 3D Particle Tree</title>
+  <title>Merry Christmas — Cosmic Aurora × Icy Crystal 3D Tree</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,7 +14,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #02040a;
+      background: #010206;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f0f9ff;
       user-select: none;
@@ -30,22 +30,23 @@
       cursor: grabbing;
     }
 
-    /* Subtle Glassmorphic Controls (matching screenshot vibe) */
     .controls {
       position: fixed;
       top: 18px;
       right: 18px;
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 9px;
       z-index: 10;
     }
     .btn {
       appearance: none;
-      border: 1px solid rgba(186, 230, 253, 0.25);
-      background: rgba(8, 18, 36, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: rgba(240, 249, 255, 0.88);
+      border: 1px solid rgba(186, 230, 253, 0.26);
+      background: rgba(8, 16, 34, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(240, 249, 255, 0.9);
       font-size: 13px;
       padding: 7px 14px;
       border-radius: 999px;
@@ -56,20 +57,19 @@
       gap: 5px;
     }
     .btn:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(186, 230, 253, 0.6);
+      background: rgba(129, 140, 248, 0.26);
+      border-color: rgba(224, 242, 254, 0.65);
       color: #ffffff;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.35);
     }
     #photoInput {
       display: none;
     }
 
-    /* Cursive Merry Christmas Reveal */
     .title-wrap {
       position: fixed;
       left: 50%;
-      bottom: clamp(22px, 5vh, 52px);
+      bottom: clamp(20px, 4.8vh, 48px);
       transform: translateX(-50%);
       pointer-events: none;
       z-index: 5;
@@ -84,9 +84,9 @@
       white-space: nowrap;
       letter-spacing: 1.5px;
       text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(255, 255, 255, 0.92),
         0 0 24px rgba(125, 211, 252, 0.85),
-        0 0 48px rgba(56, 189, 248, 0.55);
+        0 0 46px rgba(167, 139, 250, 0.55);
       clip-path: inset(0 100% 0 0);
       opacity: 0;
       transition: opacity 0.4s ease;
@@ -105,7 +105,7 @@
       left: 18px;
       bottom: 16px;
       font-size: 12px;
-      color: rgba(186, 230, 253, 0.42);
+      color: rgba(186, 230, 253, 0.44);
       pointer-events: none;
       z-index: 5;
     }
@@ -115,7 +115,8 @@
   <canvas id="scene"></canvas>
 
   <div class="controls">
-    <button class="btn" id="replayBtn" title="重播开场动画">↻ 重播</button>
+    <button class="btn" id="themeBtn" title="切换视觉风格">✦ 融合极光</button>
+    <button class="btn" id="replayBtn" title="重播完整开场动画">↻ 重播</button>
     <label class="btn" for="photoInput" title="上传照片挂在圣诞树上">+ 添加照片</label>
     <input type="file" id="photoInput" accept="image/*" multiple />
   </div>
@@ -124,13 +125,14 @@
     <div class="merry-title" id="merryTitle">Merry Christmas</div>
   </div>
 
-  <div class="hint">拖动可 360° 旋转圣诞树</div>
+  <div class="hint">拖动可 360° 旋转 · 点击右上角可切换风格或挂照片</div>
 
   <script>
     (() => {
       const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d");
       const titleEl = document.getElementById("merryTitle");
+      const themeBtn = document.getElementById("themeBtn");
       const replayBtn = document.getElementById("replayBtn");
       const photoInput = document.getElementById("photoInput");
 
@@ -145,7 +147,48 @@
       window.addEventListener("resize", resize);
       resize();
 
-      // 3D Camera & Projection
+      // Theme Presets (Fused / Video 2 Pure Icy / Video 1 Cosmic Diamond)
+      const THEMES = [
+        {
+          name: "✦ 融合极光",
+          bg0: "#0b1530",
+          aura0: "rgba(224,242,254,0.30)",
+          aura1: "rgba(129,140,248,0.16)",
+          palette: ["#ffffff", "#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#fde68a", "#c4b5fd", "#f9a8d4"],
+          flareColors: ["#ffffff", "#e0f2fe", "#fef08a", "#ddd6fe", "#fbcfe8"],
+          showOrb: true,
+          showSecondRibbon: true,
+          ribbon2Color: "rgba(192, 132, 252, 0.72)",
+          ribbon2Glow: "rgba(253, 230, 138, 0.32)"
+        },
+        {
+          name: "❄ 冰蓝星尘",
+          bg0: "#071426",
+          aura0: "rgba(224,242,254,0.32)",
+          aura1: "rgba(56,189,248,0.14)",
+          palette: ["#ffffff", "#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#93c5fd"],
+          flareColors: ["#ffffff", "#e0f2fe", "#bae6fd"],
+          showOrb: false,
+          showSecondRibbon: false,
+          ribbon2Color: "rgba(125, 211, 252, 0.5)",
+          ribbon2Glow: "rgba(56, 189, 248, 0.25)"
+        },
+        {
+          name: "✧ 星河璀璨",
+          bg0: "#120d29",
+          aura0: "rgba(254,240,138,0.26)",
+          aura1: "rgba(168,85,247,0.18)",
+          palette: ["#ffffff", "#fef9c3", "#fde68a", "#fcd34d", "#ddd6fe", "#c084fc", "#f9a8d4", "#7dd3fc"],
+          flareColors: ["#ffffff", "#fef08a", "#f9a8d4", "#c084fc", "#7dd3fc"],
+          showOrb: true,
+          showSecondRibbon: true,
+          ribbon2Color: "rgba(253, 230, 138, 0.8)",
+          ribbon2Glow: "rgba(192, 132, 252, 0.36)"
+        }
+      ];
+      let themeIdx = 0;
+
+      // 3D Projection
       const FOV = 780;
       const CAM_Z = 760;
       function project(x, y, z, scaleFactor) {
@@ -157,17 +200,17 @@
           z
         };
       }
-
       function rotateY(x, z, a) {
         const c = Math.cos(a), s = Math.sin(a);
         return { x: x * c - z * s, z: x * s + z * c };
       }
 
-      // Animation Timeline (seconds)
-      // 0.0 - 2.2: Comet sweeps across + base vortex ring spins
-      // 2.2 - 4.4: Comet climbs 3D conical spiral ribbon upward
-      // 4.4 - 5.3: Apex burst + snowflake blooms + tree particles materialize
-      // 5.3+     : Full rotating 3D tree + Merry Christmas reveal
+      // Timeline (seconds):
+      // Act 1 (0.0 - 1.9): Cosmic Singularity + Electric Nebula + Anamorphic Lens Flare (Video 1)
+      // Act 2 (1.9 - 3.5): Concentric Galactic Rings + Sweeping Icy Comet (Video 1 + Video 2)
+      // Act 3 (3.5 - 5.8): Rising Light Spire + Dual 3D Helical Ribbons Ascent (Video 1 + Video 2)
+      // Act 4 (5.8 - 7.0): Apex Supernova Burst + Iridescent Orb & Snowflake Crown + Particle Tree Formation
+      // Act 5 (7.0+)     : Eternal 3D Rotating Tree + Cursive "Merry Christmas" Reveal
       let startTime = performance.now();
       let titleRevealed = false;
       let userYaw = 0;
@@ -176,24 +219,20 @@
       let isDragging = false;
       let lastX = 0;
 
-      // Tree 3D Dimensions (world space, centered vertically)
-      const TREE_TOP = -245;
+      const TREE_TOP = -240;
       const TREE_BOT = 195;
       const TREE_H = TREE_BOT - TREE_TOP;
       const BASE_Y = 235;
       const SPIRAL_TURNS = 5.4;
 
-      // Color palette (icy blue + pure white)
-      const PALETTE = ["#ffffff", "#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#93c5fd"];
-
       // 1. Background Snow & Stars
       const bgSnow = [];
-      for (let i = 0; i < 220; i++) {
+      for (let i = 0; i < 230; i++) {
         bgSnow.push({
           x: Math.random() * 2000 - 1000,
           y: Math.random() * 1400 - 700,
           z: Math.random() * 700 - 250,
-          vy: 12 + Math.random() * 28,
+          vy: 12 + Math.random() * 26,
           vx: (Math.random() - 0.5) * 10,
           size: 0.9 + Math.random() * 2.2,
           square: Math.random() < 0.35,
@@ -201,67 +240,69 @@
         });
       }
 
-      // 2. Base Vortex Ring Particles (Intro + Ambient Ground Ring)
-      const vortexParticles = [];
-      for (let i = 0; i < 240; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const r = 45 + Math.random() * 95;
-        vortexParticles.push({
-          ang,
-          r,
-          speed: 0.9 + Math.random() * 1.4,
-          size: 0.8 + Math.random() * 1.8,
-          color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-          yOff: (Math.random() - 0.5) * 6
-        });
-      }
+      // 2. Concentric Galactic Rings (3 rings at base plane, Video 1 + Video 2 fusion)
+      const galaxyRings = [];
+      const ringSpecs = [
+        { rMin: 48, rMax: 102, count: 160, spd: 1.35 },
+        { rMin: 108, rMax: 185, count: 180, spd: 0.92 },
+        { rMin: 192, rMax: 268, count: 140, spd: 0.62 }
+      ];
+      ringSpecs.forEach((spec, ringIdx) => {
+        for (let i = 0; i < spec.count; i++) {
+          galaxyRings.push({
+            ang: Math.random() * Math.PI * 2,
+            r: spec.rMin + Math.random() * (spec.rMax - spec.rMin),
+            spd: spec.spd * (0.85 + Math.random() * 0.3),
+            size: 0.75 + Math.random() * 1.7,
+            colorIdx: Math.floor(Math.random() * 9),
+            yOff: (Math.random() - 0.5) * 5,
+            ringIdx
+          });
+        }
+      });
 
-      // 3. 3D Holographic Tree Particles (~3000)
+      // 3. 3D Holographic Tree Particles (~3,400)
       const treeParticles = [];
-      const TREE_COUNT = 2900;
+      const TREE_COUNT = 3150;
       for (let i = 0; i < TREE_COUNT; i++) {
         const u = Math.random();
-        const t = Math.pow(u, 0.62); // 0 top -> 1 bottom
+        const t = Math.pow(u, 0.62);
         const y = TREE_TOP + t * TREE_H;
         const tierWave = 0.82 + 0.18 * Math.pow(Math.sin(t * 7.5 * Math.PI * 2), 2);
-        const maxR = (10 + 195 * Math.pow(t, 1.04)) * tierWave;
+        const maxR = (10 + 198 * Math.pow(t, 1.04)) * tierWave;
 
-        let r;
-        if (Math.random() < 0.35) {
-          r = maxR * Math.pow(Math.random(), 1.4) * 0.52;
-        } else {
-          r = maxR * (0.32 + 0.68 * Math.pow(Math.random(), 0.55));
-        }
+        const r = Math.random() < 0.35
+          ? maxR * Math.pow(Math.random(), 1.38) * 0.52
+          : maxR * (0.32 + 0.68 * Math.pow(Math.random(), 0.55));
 
         const ang = Math.random() * Math.PI * 2;
         const tx = r * Math.cos(ang);
         const tz = r * Math.sin(ang);
         const normR = r / Math.max(maxR, 1);
-        const color = normR < 0.36
-          ? "#ffffff"
-          : PALETTE[Math.floor(Math.random() * PALETTE.length)];
 
-        // Initial burst origin at apex for formation animation
         const burstAng = Math.random() * Math.PI * 2;
-        const burstR = 40 + Math.random() * 160;
+        const burstR = 45 + Math.random() * 170;
         treeParticles.push({
           tx, ty: y + (Math.random() - 0.5) * 7, tz,
           bx: Math.cos(burstAng) * burstR,
-          by: TREE_TOP - 25 + (Math.random() - 0.5) * 80,
+          by: TREE_TOP - 25 + (Math.random() - 0.5) * 85,
           bz: Math.sin(burstAng) * burstR,
           delay: (1 - t) * 0.45 + Math.random() * 0.35,
           size: 0.75 + Math.random() * 1.75,
-          color,
+          coreWhite: normR < 0.34,
+          colorIdx: Math.floor(Math.random() * 9),
+          isFlare: i % 44 === 0 && t > 0.08,
+          flareLen: 6 + Math.random() * 8,
           phase: Math.random() * Math.PI * 2,
-          twinkleSpeed: 2 + Math.random() * 3.5
+          twinkleSpeed: 2.0 + Math.random() * 3.6
         });
       }
 
-      // Trunk & Base Mist Particles
+      // Glowing Tapered Trunk & Base Mist
       for (let i = 0; i < 240; i++) {
         const tt = Math.random();
         const y = TREE_BOT - 8 + tt * (BASE_Y - TREE_BOT + 12);
-        const r = (14 + 42 * Math.pow(tt, 1.6)) * (0.2 + Math.random() * 0.8);
+        const r = (14 + 44 * Math.pow(tt, 1.6)) * (0.18 + Math.random() * 0.82);
         const ang = Math.random() * Math.PI * 2;
         treeParticles.push({
           tx: r * Math.cos(ang),
@@ -272,47 +313,57 @@
           bz: (Math.random() - 0.5) * 60,
           delay: 0.4 + Math.random() * 0.4,
           size: 0.8 + Math.random() * 1.5,
-          color: PALETTE[Math.floor(Math.random() * 5)],
+          coreWhite: false,
+          colorIdx: Math.floor(Math.random() * 6),
+          isFlare: false,
+          flareLen: 0,
           phase: Math.random() * Math.PI * 2,
           twinkleSpeed: 2.2 + Math.random() * 2.5
         });
       }
 
-      // 4. 3D Spiral Ribbon Points (bottom -> top)
+      // 4. Dual 3D Spiral Ribbons (Primary icy-white helix + Secondary aurora filament)
       const SPIRAL_STEPS = 280;
-      const spiralPts = [];
+      const spiralMain = [];
+      const spiralAurora = [];
       for (let i = 0; i <= SPIRAL_STEPS; i++) {
-        const u = i / SPIRAL_STEPS; // 0 bottom -> 1 top
-        const t = 1 - u;            // 1 bottom -> 0 top
-        const theta = u * SPIRAL_TURNS * Math.PI * 2;
-        const r = 8 + 215 * Math.pow(t, 1.06);
-        spiralPts.push({
-          x: r * Math.cos(theta),
+        const u = i / SPIRAL_STEPS;
+        const t = 1 - u;
+        const th1 = u * SPIRAL_TURNS * Math.PI * 2;
+        const r1 = 8 + 216 * Math.pow(t, 1.06);
+        spiralMain.push({
+          x: r1 * Math.cos(th1),
           y: TREE_TOP + 6 + t * (TREE_H - 6),
-          z: r * Math.sin(theta),
-          u
+          z: r1 * Math.sin(th1)
+        });
+        const th2 = u * (SPIRAL_TURNS - 0.6) * Math.PI * 2 + Math.PI;
+        const r2 = (7 + 202 * Math.pow(t, 1.06));
+        spiralAurora.push({
+          x: r2 * Math.cos(th2),
+          y: TREE_TOP + 8 + t * (TREE_H - 8),
+          z: r2 * Math.sin(th2)
         });
       }
 
-      // 5. Apex Explosion Burst Particles
+      // 5. Apex Supernova Burst Sparks
       const burstSparks = [];
-      for (let i = 0; i < 160; i++) {
+      for (let i = 0; i < 180; i++) {
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        const spd = 80 + Math.random() * 220;
+        const spd = 85 + Math.random() * 235;
         burstSparks.push({
           vx: Math.sin(phi) * Math.cos(theta) * spd,
           vy: Math.cos(phi) * spd * 0.85,
           vz: Math.sin(phi) * Math.sin(theta) * spd,
-          size: 1.2 + Math.random() * 2.4,
-          color: Math.random() < 0.55 ? "#ffffff" : "#7dd3fc"
+          size: 1.2 + Math.random() * 2.5,
+          colorIdx: Math.floor(Math.random() * 9)
         });
       }
 
-      // 6. Comet Trail Pool
+      // 6. Intro Comet Trail
       const cometTrail = [];
 
-      // 7. Optional Uploaded Photos hanging on the 3D tree
+      // 7. Optional Uploaded Photos
       const photoOrnaments = [];
       photoInput.addEventListener("change", (e) => {
         const files = Array.from(e.target.files || []);
@@ -322,8 +373,8 @@
           img.onload = () => {
             const idx = photoOrnaments.length;
             const t = 0.28 + ((idx * 0.17) % 0.58);
-            const r = 24 + 178 * t;
-            const ang = idx * 2.39996; // golden angle
+            const r = 24 + 180 * t;
+            const ang = idx * 2.39996;
             photoOrnaments.push({
               img,
               x: r * Math.cos(ang),
@@ -336,7 +387,7 @@
         photoInput.value = "";
       });
 
-      // Pointer drag to rotate 3D tree
+      // Controls & Interaction
       canvas.addEventListener("pointerdown", (e) => {
         isDragging = true;
         lastX = e.clientX;
@@ -349,8 +400,11 @@
         userYaw += dx * 0.0075;
         dragVelocity = dx * 0.0075;
       });
-      window.addEventListener("pointerup", () => {
-        isDragging = false;
+      window.addEventListener("pointerup", () => { isDragging = false; });
+
+      themeBtn.addEventListener("click", () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        themeBtn.textContent = THEMES[themeIdx].name;
       });
 
       function resetAnimation() {
@@ -362,64 +416,170 @@
       }
       replayBtn.addEventListener("click", resetAnimation);
 
-      // Draw intricate 6-point crystalline snowflake topper
-      function drawSnowflakeTopper(cx, cy, radius, alpha, rot) {
+      // Draw Electric Nebula Lightning Filaments (Act 1, Video 1 signature)
+      function drawSingularity(cx, cy, t, scale) {
+        const intensity = t < 0.7 ? t / 0.7 : Math.max(0, 1 - (t - 0.7) / 1.2);
+        if (intensity <= 0.01) return;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Pulsing cosmic nebula halo
+        const coreR = (28 + t * 85) * scale;
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR * 2.2);
+        halo.addColorStop(0, `rgba(255,255,255,${intensity.toFixed(2)})`);
+        halo.addColorStop(0.22, `rgba(196,181,253,${(intensity * 0.75).toFixed(2)})`);
+        halo.addColorStop(0.55, `rgba(56,189,248,${(intensity * 0.28).toFixed(2)})`);
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crackling electric violet-white filaments
+        if (t < 1.35) {
+          const arcAlpha = Math.sin(Math.min(1, t / 1.35) * Math.PI) * 0.85;
+          ctx.strokeStyle = `rgba(221, 214, 254, ${arcAlpha.toFixed(2)})`;
+          ctx.shadowColor = "#a78bfa";
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 1.4;
+          const numArcs = 9;
+          for (let a = 0; a < numArcs; a++) {
+            const baseAng = (a / numArcs) * Math.PI * 2 + t * 1.4;
+            const len = (35 + 65 * Math.sin(t * 2.5 + a)) * scale;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            let px = 0, py = 0;
+            for (let seg = 1; seg <= 5; seg++) {
+              const frac = seg / 5;
+              const jitter = (Math.sin(t * 28 + a * 7 + seg * 11) * 10) * scale;
+              px = Math.cos(baseAng) * len * frac - Math.sin(baseAng) * jitter;
+              py = Math.sin(baseAng) * len * frac + Math.cos(baseAng) * jitter;
+              ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+        }
+
+        // Expanding Horizontal Anamorphic Lens Flare (Video 1, 00:02-00:03)
+        if (t > 0.55) {
+          const ft = Math.min(1, (t - 0.55) / 0.65);
+          const fFade = t > 1.35 ? Math.max(0, 1 - (t - 1.35) / 0.55) : 1;
+          const flareW = W * 0.55 * Math.sin(ft * Math.PI * 0.5);
+          const lg = ctx.createLinearGradient(-flareW, 0, flareW, 0);
+          lg.addColorStop(0, "rgba(56,189,248,0)");
+          lg.addColorStop(0.28, `rgba(192,132,252,${(0.45 * fFade).toFixed(2)})`);
+          lg.addColorStop(0.5, `rgba(255,255,255,${(0.95 * fFade).toFixed(2)})`);
+          lg.addColorStop(0.72, `rgba(253,230,138,${(0.45 * fFade).toFixed(2)})`);
+          lg.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.fillStyle = lg;
+          ctx.fillRect(-flareW, -2.5 * scale, flareW * 2, 5 * scale);
+
+          // Chromatic rainbow diffraction ring
+          ctx.strokeStyle = `rgba(186, 230, 253, ${(0.22 * fFade).toFixed(2)})`;
+          ctx.lineWidth = 2 * scale;
+          ctx.beginPath();
+          ctx.arc(0, 0, (90 + ft * 120) * scale, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw Fused Topper: Iridescent Crystal Orb (Video 1) + 6-Point Snowflake (Video 2) + Lens Flare
+      function drawFusedTopper(cx, cy, radius, alpha, rot, theme) {
         if (alpha <= 0.01) return;
         ctx.save();
         ctx.translate(cx, cy);
         ctx.globalAlpha = alpha;
 
-        // Radial glow halo
-        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 2.1);
+        // Subtle Horizontal Anamorphic Flare
+        const flW = radius * 4.4;
+        const lg = ctx.createLinearGradient(-flW, 0, flW, 0);
+        lg.addColorStop(0, "rgba(56,189,248,0)");
+        lg.addColorStop(0.3, "rgba(192,132,252,0.42)");
+        lg.addColorStop(0.5, "rgba(255,255,255,0.92)");
+        lg.addColorStop(0.7, "rgba(125,211,252,0.42)");
+        lg.addColorStop(1, "rgba(253,230,138,0)");
+        ctx.fillStyle = lg;
+        ctx.fillRect(-flW, -1.6, flW * 2, 3.2);
+
+        // Outer Pulsing Halo
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 2.2);
         halo.addColorStop(0, "rgba(255, 255, 255, 1)");
-        halo.addColorStop(0.24, "rgba(224, 242, 254, 0.78)");
-        halo.addColorStop(0.55, "rgba(56, 189, 248, 0.25)");
+        halo.addColorStop(0.24, "rgba(224, 242, 254, 0.72)");
+        halo.addColorStop(0.55, theme.showOrb ? "rgba(167, 139, 250, 0.28)" : "rgba(56, 189, 248, 0.24)");
         halo.addColorStop(1, "rgba(2, 132, 199, 0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(0, 0, radius * 2.1, 0, Math.PI * 2);
+        ctx.arc(0, 0, radius * 2.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rotating 6-branch dendritic crystal
+        // Iridescent Crystal Orb (Video 1 signature)
+        if (theme.showOrb) {
+          const orbR = radius * 1.18;
+          const orbFill = ctx.createRadialGradient(-orbR * 0.28, -orbR * 0.28, orbR * 0.1, 0, 0, orbR);
+          orbFill.addColorStop(0, "rgba(255,255,255,0.62)");
+          orbFill.addColorStop(0.45, "rgba(186,230,253,0.22)");
+          orbFill.addColorStop(0.78, "rgba(167,139,250,0.22)");
+          orbFill.addColorStop(0.92, "rgba(249,168,212,0.34)");
+          orbFill.addColorStop(1, "rgba(125,211,252,0.68)");
+          ctx.fillStyle = orbFill;
+          ctx.beginPath();
+          ctx.arc(0, 0, orbR, 0, Math.PI * 2);
+          ctx.fill();
+
+          const rim = ctx.createLinearGradient(-orbR, -orbR, orbR, orbR);
+          rim.addColorStop(0, "#ffffff");
+          rim.addColorStop(0.35, "#7dd3fc");
+          rim.addColorStop(0.7, "#c084fc");
+          rim.addColorStop(1, "#fde68a");
+          ctx.strokeStyle = rim;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Specular crescent highlight
+          ctx.strokeStyle = "rgba(255,255,255,0.68)";
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(0, 0, orbR * 0.78, -Math.PI * 0.78, -Math.PI * 0.35);
+          ctx.stroke();
+        }
+
+        // Rotating 6-Point Crystalline Snowflake (Video 2 signature)
+        ctx.save();
         ctx.rotate(rot);
         ctx.strokeStyle = "#ffffff";
         ctx.lineCap = "round";
         ctx.shadowColor = "#7dd3fc";
         ctx.shadowBlur = 12;
-
+        const sfR = radius * 0.92;
         for (let k = 0; k < 6; k++) {
           const ang = (k * Math.PI) / 3 - Math.PI / 2;
           const ca = Math.cos(ang), sa = Math.sin(ang);
-          ctx.lineWidth = Math.max(1.5, radius * 0.06);
+          ctx.lineWidth = Math.max(1.4, sfR * 0.06);
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(ca * radius, sa * radius);
+          ctx.lineTo(ca * sfR, sa * sfR);
           ctx.stroke();
 
-          // Side dendritic branches
-          const branches = [
-            [0.38, 0.28, 0.042],
-            [0.62, 0.34, 0.036],
-            [0.82, 0.20, 0.028]
-          ];
-          for (const [frac, blen, bw] of branches) {
-            const bx = ca * radius * frac;
-            const by = sa * radius * frac;
-            ctx.lineWidth = Math.max(1, radius * bw);
+          for (const [frac, blen, bw] of [[0.38, 0.28, 0.042], [0.64, 0.32, 0.035], [0.84, 0.19, 0.026]]) {
+            const bx = ca * sfR * frac, by = sa * sfR * frac;
+            ctx.lineWidth = Math.max(1, sfR * bw);
             for (const sign of [-1, 1]) {
               const ba = ang + sign * 0.84;
               ctx.beginPath();
               ctx.moveTo(bx, by);
-              ctx.lineTo(bx + Math.cos(ba) * radius * blen, by + Math.sin(ba) * radius * blen);
+              ctx.lineTo(bx + Math.cos(ba) * sfR * blen, by + Math.sin(ba) * sfR * blen);
               ctx.stroke();
             }
           }
         }
+        ctx.restore();
 
-        // Bright center diamond
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.16, 0, Math.PI * 2);
+        ctx.arc(0, 0, radius * 0.17, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -427,24 +587,23 @@
       function drawGlowingStarHead(x, y, size, alpha) {
         ctx.save();
         ctx.globalAlpha = alpha;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, size * 4);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, size * 4.2);
         g.addColorStop(0, "rgba(255,255,255,1)");
-        g.addColorStop(0.25, "rgba(186,230,253,0.85)");
-        g.addColorStop(0.6, "rgba(56,189,248,0.22)");
+        g.addColorStop(0.24, "rgba(186,230,253,0.88)");
+        g.addColorStop(0.58, "rgba(167,139,250,0.26)");
         g.addColorStop(1, "rgba(56,189,248,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(x, y, size * 4, 0, Math.PI * 2);
+        ctx.arc(x, y, size * 4.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp 4-point flare
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(x - size * 2.2, y);
-        ctx.lineTo(x + size * 2.2, y);
-        ctx.moveTo(x, y - size * 2.2);
-        ctx.lineTo(x, y + size * 2.2);
+        ctx.moveTo(x - size * 2.4, y);
+        ctx.lineTo(x + size * 2.4, y);
+        ctx.moveTo(x, y - size * 2.4);
+        ctx.lineTo(x, y + size * 2.4);
         ctx.stroke();
         ctx.restore();
       }
@@ -454,22 +613,20 @@
         const dt = Math.min((now - lastFrame) / 1000, 0.05);
         lastFrame = now;
         const elapsed = (now - startTime) / 1000;
+        const theme = THEMES[themeIdx];
+        const scaleFactor = Math.min(W / 680, H / 740) * 1.04;
 
-        // Responsive scale factor so tree fits cleanly on desktop & mobile
-        const scaleFactor = Math.min(W / 680, H / 740) * 1.05;
-
-        // Smooth rotation
         if (!isDragging) {
           userYaw += dragVelocity;
           dragVelocity *= 0.94;
         }
-        autoYaw += dt * (elapsed > 4.4 ? 0.34 : 0.22);
+        autoYaw += dt * (elapsed > 5.8 ? 0.34 : 0.24);
         const yaw = autoYaw + userYaw;
 
-        // 1. Clear with deep obsidian gradient
-        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.46, 0, W * 0.5, H * 0.46, Math.max(W, H) * 0.65);
-        bgGrad.addColorStop(0, "#071426");
-        bgGrad.addColorStop(0.55, "#030712");
+        // 1. Deep Cosmic Background
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.46, 0, W * 0.5, H * 0.46, Math.max(W, H) * 0.68);
+        bgGrad.addColorStop(0, theme.bg0);
+        bgGrad.addColorStop(0.52, "#030712");
         bgGrad.addColorStop(1, "#010206");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
@@ -483,7 +640,7 @@
             p.x = Math.random() * 2000 - 1000;
           }
           const proj = project(p.x, p.y, p.z, scaleFactor);
-          const alpha = (0.35 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + p.phase)));
+          const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + p.phase));
           const sz = Math.max(0.8, p.size * proj.s);
           ctx.fillStyle = `rgba(235, 248, 255, ${alpha.toFixed(2)})`;
           if (p.square) {
@@ -495,89 +652,110 @@
           }
         }
 
-        // 3. Base Glowing Vortex Ring & Ground Light Pool
-        const baseProj = project(0, BASE_Y, 0, scaleFactor);
-        const poolAlpha = elapsed < 2.2
-          ? Math.min(1, elapsed / 0.8) * 0.85
-          : 0.75 + 0.15 * Math.sin(elapsed * 2.2);
-
-        const poolGrad = ctx.createRadialGradient(
-          baseProj.x, baseProj.y, 0,
-          baseProj.x, baseProj.y, 115 * baseProj.s
-        );
-        poolGrad.addColorStop(0, `rgba(224, 242, 254, ${(0.55 * poolAlpha).toFixed(2)})`);
-        poolGrad.addColorStop(0.4, `rgba(125, 211, 252, ${(0.22 * poolAlpha).toFixed(2)})`);
-        poolGrad.addColorStop(1, "rgba(14, 165, 233, 0)");
-        ctx.save();
-        ctx.translate(baseProj.x, baseProj.y);
-        ctx.scale(1, 0.26);
-        ctx.fillStyle = poolGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, 115 * baseProj.s, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Swirling vortex particles on the ground plane
-        const vortexVis = elapsed < 2.4 ? Math.min(1, elapsed * 1.4) : Math.max(0.32, 1 - (elapsed - 2.4) * 0.35);
-        for (const vp of vortexParticles) {
-          const a = vp.ang + elapsed * vp.speed;
-          const x = Math.cos(a) * vp.r;
-          const z = Math.sin(a) * vp.r;
-          const rpt = rotateY(x, z, yaw * 0.3);
-          const pr = project(rpt.x, BASE_Y + vp.yOff, rpt.z, scaleFactor);
-          ctx.fillStyle = vp.color;
-          ctx.globalAlpha = vortexVis * (0.35 + 0.65 * Math.max(0, (pr.s - 0.5)));
-          ctx.beginPath();
-          ctx.arc(pr.x, pr.y, Math.max(0.7, vp.size * pr.s), 0, Math.PI * 2);
-          ctx.fill();
+        // Act 1 (0.0s - 1.95s): Cosmic Singularity & Electric Nebula Lens Flare
+        if (elapsed < 1.95) {
+          const midProj = project(0, 20, 0, scaleFactor);
+          drawSingularity(midProj.x, midProj.y, elapsed, scaleFactor);
         }
-        ctx.globalAlpha = 1;
 
-        // 4. Phase 1: Intro Sweeping Comet Arc (0.0s - 2.2s)
-        if (elapsed < 2.2) {
-          const p = elapsed / 2.2;
-          // Graceful sweeping arc from left-top across right-mid down into the base spiral start
-          const ang = -Math.PI * 0.85 + p * Math.PI * 1.65;
-          const arcR = 320 * (1 - p * 0.35);
+        // Act 2+ (1.5s+): Concentric Galactic Base Rings & Ground Pool
+        if (elapsed >= 1.5) {
+          const ringFade = Math.min(1, (elapsed - 1.5) / 0.9);
+          const baseProj = project(0, BASE_Y, 0, scaleFactor);
+          const poolGrad = ctx.createRadialGradient(
+            baseProj.x, baseProj.y, 0,
+            baseProj.x, baseProj.y, 165 * baseProj.s
+          );
+          poolGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.52 * ringFade).toFixed(2)})`);
+          poolGrad.addColorStop(0.35, `rgba(125, 211, 252, ${(0.26 * ringFade).toFixed(2)})`);
+          poolGrad.addColorStop(0.68, `rgba(129, 140, 248, ${(0.12 * ringFade).toFixed(2)})`);
+          poolGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.save();
+          ctx.translate(baseProj.x, baseProj.y);
+          ctx.scale(1, 0.24);
+          ctx.fillStyle = poolGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 165 * baseProj.s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Concentric swirling galactic ring particles
+          const ringScale = elapsed < 2.6 ? 0.35 + 0.65 * Math.min(1, (elapsed - 1.5) / 1.1) : 1;
+          const ringDim = elapsed > 4.2 ? 0.58 : 0.95;
+          for (const gp of galaxyRings) {
+            const a = gp.ang + elapsed * gp.spd;
+            const x = Math.cos(a) * gp.r * ringScale;
+            const z = Math.sin(a) * gp.r * ringScale;
+            const rpt = rotateY(x, z, yaw * 0.35);
+            const pr = project(rpt.x, BASE_Y + gp.yOff, rpt.z, scaleFactor);
+            ctx.fillStyle = theme.palette[gp.colorIdx % theme.palette.length];
+            ctx.globalAlpha = ringFade * ringDim * (0.3 + 0.7 * Math.max(0, pr.s - 0.45));
+            ctx.beginPath();
+            ctx.arc(pr.x, pr.y, Math.max(0.65, gp.size * pr.s), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Act 2 (1.9s - 3.55s): Sweeping Icy Comet Diving Into Galaxy Base (Video 2)
+        if (elapsed >= 1.85 && elapsed < 3.55) {
+          const p = (elapsed - 1.85) / 1.7;
+          const ang = -Math.PI * 0.88 + p * Math.PI * 1.72;
+          const arcR = 310 * (1 - p * 0.38);
           const cx = Math.cos(ang) * arcR;
-          const cz = Math.sin(ang) * arcR * 0.65;
-          const cy = -140 + p * (TREE_BOT + 140) - Math.sin(p * Math.PI) * 110;
+          const cz = Math.sin(ang) * arcR * 0.62;
+          const cy = -150 + p * (TREE_BOT + 150) - Math.sin(p * Math.PI) * 105;
 
           cometTrail.push({ x: cx, y: cy, z: cz, life: 1.0 });
           if (cometTrail.length > 90) cometTrail.shift();
 
           for (let i = 0; i < cometTrail.length; i++) {
             const ct = cometTrail[i];
-            ct.life -= dt * 0.9;
+            ct.life -= dt * 0.95;
             if (ct.life <= 0) continue;
             const pr = project(ct.x, ct.y, ct.z, scaleFactor);
-            ctx.fillStyle = `rgba(186, 230, 253, ${(ct.life * 0.85).toFixed(2)})`;
+            ctx.fillStyle = `rgba(186, 230, 253, ${(ct.life * 0.88).toFixed(2)})`;
             ctx.beginPath();
-            ctx.arc(pr.x, pr.y, Math.max(1, 3.2 * ct.life * pr.s), 0, Math.PI * 2);
+            ctx.arc(pr.x, pr.y, Math.max(1, 3.3 * ct.life * pr.s), 0, Math.PI * 2);
             ctx.fill();
           }
-
           const headProj = project(cx, cy, cz, scaleFactor);
-          drawGlowingStarHead(headProj.x, headProj.y, 9 * headProj.s, 1);
+          drawGlowingStarHead(headProj.x, headProj.y, 9.5 * headProj.s, 1);
         }
 
-        // 5. Phase 2 & Ongoing: 3D Glowing Spiral Ribbon
-        let spiralProgress = 0;
-        if (elapsed >= 2.2) {
-          spiralProgress = Math.min(1, (elapsed - 2.2) / 2.2);
+        // Act 3 (3.5s - 5.8s): Rising Light Spire Funnel (Video 1, 00:06)
+        if (elapsed >= 3.45 && elapsed < 6.4) {
+          const st = Math.min(1, (elapsed - 3.45) / 2.2);
+          const sf = elapsed > 5.5 ? Math.max(0, 1 - (elapsed - 5.5) / 0.9) : 1;
+          const spireTopY = BASE_Y - st * (BASE_Y - TREE_TOP);
+          const topP = project(0, spireTopY, 0, scaleFactor);
+          const botP = project(0, BASE_Y, 0, scaleFactor);
+          const sg = ctx.createLinearGradient(0, botP.y, 0, topP.y);
+          sg.addColorStop(0, `rgba(125,211,252,${(0.32 * sf).toFixed(2)})`);
+          sg.addColorStop(0.5, `rgba(196,181,253,${(0.24 * sf).toFixed(2)})`);
+          sg.addColorStop(1, `rgba(255,255,255,${(0.52 * sf).toFixed(2)})`);
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.moveTo(topP.x, topP.y);
+          ctx.quadraticCurveTo(topP.x + 18 * scaleFactor, (topP.y + botP.y) * 0.55, botP.x + 95 * scaleFactor, botP.y);
+          ctx.lineTo(botP.x - 95 * scaleFactor, botP.y);
+          ctx.quadraticCurveTo(topP.x - 18 * scaleFactor, (topP.y + botP.y) * 0.55, topP.x, topP.y);
+          ctx.closePath();
+          ctx.fill();
         }
 
-        // Helper to draw spiral segments filtered by front/back depth
-        function drawSpiral(isFront) {
+        // Helper for Dual 3D Helical Ribbons
+        let spiralProgress = elapsed >= 3.5 ? Math.min(1, (elapsed - 3.5) / 2.3) : 0;
+
+        function drawRibbon(pts, isFront, isSecondary) {
           if (spiralProgress <= 0) return;
+          if (isSecondary && !theme.showSecondRibbon) return;
           const maxIdx = Math.floor(spiralProgress * SPIRAL_STEPS);
           ctx.save();
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
-
           for (let i = 1; i <= maxIdx; i++) {
-            const p0 = spiralPts[i - 1];
-            const p1 = spiralPts[i];
+            const p0 = pts[i - 1], p1 = pts[i];
             const r0 = rotateY(p0.x, p0.z, yaw);
             const r1 = rotateY(p1.x, p1.z, yaw);
             const avgZ = (r0.z + r1.z) * 0.5;
@@ -587,22 +765,22 @@
             const pr1 = project(r1.x, p1.y, r1.z, scaleFactor);
 
             if (isFront) {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.34)";
-              ctx.lineWidth = Math.max(2, 6 * pr1.s);
+              ctx.strokeStyle = isSecondary ? theme.ribbon2Glow : "rgba(56, 189, 248, 0.34)";
+              ctx.lineWidth = Math.max(1.8, (isSecondary ? 4.2 : 6.0) * pr1.s);
               ctx.beginPath();
               ctx.moveTo(pr0.x, pr0.y);
               ctx.lineTo(pr1.x, pr1.y);
               ctx.stroke();
 
-              ctx.strokeStyle = "rgba(240, 249, 255, 0.95)";
-              ctx.lineWidth = Math.max(1.2, 2.3 * pr1.s);
+              ctx.strokeStyle = isSecondary ? theme.ribbon2Color : "rgba(240, 249, 255, 0.96)";
+              ctx.lineWidth = Math.max(1.0, (isSecondary ? 1.5 : 2.3) * pr1.s);
               ctx.beginPath();
               ctx.moveTo(pr0.x, pr0.y);
               ctx.lineTo(pr1.x, pr1.y);
               ctx.stroke();
             } else {
-              ctx.strokeStyle = "rgba(125, 211, 252, 0.38)";
-              ctx.lineWidth = Math.max(1, 1.8 * pr1.s);
+              ctx.strokeStyle = isSecondary ? "rgba(167, 139, 250, 0.28)" : "rgba(125, 211, 252, 0.38)";
+              ctx.lineWidth = Math.max(0.9, (isSecondary ? 1.3 : 1.8) * pr1.s);
               ctx.beginPath();
               ctx.moveTo(pr0.x, pr0.y);
               ctx.lineTo(pr1.x, pr1.y);
@@ -612,29 +790,30 @@
           ctx.restore();
         }
 
-        // Draw back half of spiral first
-        drawSpiral(false);
+        // Back halves of dual spiral ribbons
+        drawRibbon(spiralAurora, false, true);
+        drawRibbon(spiralMain, false, false);
 
-        // 6. Phase 3+: 3D Holographic Particle Tree (materializes right after spiral reaches apex)
-        if (elapsed >= 4.25) {
-          const formElapsed = elapsed - 4.25;
-
-          // Soft inner glow behind tree
+        // Act 4+ (5.65s+): 3D Holographic Particle Tree + 4-Point Diamond Star Flares
+        if (elapsed >= 5.65) {
+          const formElapsed = elapsed - 5.65;
           const treeCenter = project(0, -10, 0, scaleFactor);
-          const auraAlpha = Math.min(1, formElapsed / 1.2) * 0.32;
+          const auraScale = Math.min(1, formElapsed / 1.2);
           const aura = ctx.createRadialGradient(
             treeCenter.x, treeCenter.y, 0,
-            treeCenter.x, treeCenter.y, 240 * treeCenter.s
+            treeCenter.x, treeCenter.y, 260 * treeCenter.s
           );
-          aura.addColorStop(0, `rgba(224, 242, 254, ${auraAlpha.toFixed(2)})`);
-          aura.addColorStop(0.45, `rgba(56, 189, 248, ${(auraAlpha * 0.45).toFixed(2)})`);
+          aura.addColorStop(0, theme.aura0);
+          aura.addColorStop(0.45, theme.aura1);
           aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.save();
+          ctx.globalAlpha = auraScale;
           ctx.fillStyle = aura;
           ctx.beginPath();
-          ctx.arc(treeCenter.x, treeCenter.y, 240 * treeCenter.s, 0, Math.PI * 2);
+          ctx.arc(treeCenter.x, treeCenter.y, 260 * treeCenter.s, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
 
-          // Render all 3D tree particles
           for (const p of treeParticles) {
             const localT = (formElapsed - p.delay) / 0.95;
             if (localT <= 0) continue;
@@ -648,43 +827,57 @@
             const pr = project(rot.x, wy, rot.z, scaleFactor);
 
             const depthFactor = Math.max(0.25, Math.min(1, (rot.z + 240) / 480));
-            const twinkle = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * p.twinkleSpeed + p.phase));
+            const twinkle = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(elapsed * p.twinkleSpeed + p.phase));
             const alpha = ease * depthFactor * twinkle;
             const sz = Math.max(0.6, p.size * pr.s);
 
-            ctx.fillStyle = p.color;
+            ctx.fillStyle = p.coreWhite ? "#ffffff" : theme.palette[p.colorIdx % theme.palette.length];
             ctx.globalAlpha = alpha;
             ctx.beginPath();
             ctx.arc(pr.x, pr.y, sz, 0, Math.PI * 2);
             ctx.fill();
+
+            // Crisp 4-point diamond star flare on select front-facing particles (Video 1)
+            if (p.isFlare && rot.z > 35 && twinkle > 0.72) {
+              const fl = p.flareLen * pr.s * twinkle;
+              ctx.strokeStyle = theme.flareColors[p.colorIdx % theme.flareColors.length];
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(pr.x - fl, pr.y);
+              ctx.lineTo(pr.x + fl, pr.y);
+              ctx.moveTo(pr.x, pr.y - fl);
+              ctx.lineTo(pr.x, pr.y + fl);
+              ctx.stroke();
+            }
           }
           ctx.globalAlpha = 1;
         }
 
-        // Draw front half of spiral over the tree particles for true 3D wrap-around
-        drawSpiral(true);
+        // Front halves of dual spiral ribbons over the tree particles
+        drawRibbon(spiralAurora, true, true);
+        drawRibbon(spiralMain, true, false);
 
-        // Glowing comet head during spiral ascent (2.2s - 4.4s)
-        if (elapsed >= 2.2 && elapsed < 4.45) {
+        // Glowing comet head climbing the spiral (3.5s - 5.85s)
+        if (elapsed >= 3.5 && elapsed < 5.85) {
           const idx = Math.min(SPIRAL_STEPS, Math.floor(spiralProgress * SPIRAL_STEPS));
-          const pt = spiralPts[idx];
+          const pt = spiralMain[idx];
           const rot = rotateY(pt.x, pt.z, yaw);
           const pr = project(rot.x, pt.y, rot.z, scaleFactor);
-          drawGlowingStarHead(pr.x, pr.y, 9.5 * pr.s, 1);
+          drawGlowingStarHead(pr.x, pr.y, 10 * pr.s, 1);
         }
 
-        // 7. Apex Explosion Burst (4.4s - 5.6s)
-        if (elapsed >= 4.38 && elapsed < 5.75) {
-          const bt = elapsed - 4.38;
-          const bAlpha = Math.max(0, 1 - bt / 1.35);
+        // Act 4: Apex Supernova Burst (5.75s - 7.1s)
+        if (elapsed >= 5.75 && elapsed < 7.15) {
+          const bt = elapsed - 5.75;
+          const bAlpha = Math.max(0, 1 - bt / 1.4);
           for (const sp of burstSparks) {
             const drag = 1 - Math.exp(-bt * 2.4);
             const wx = sp.vx * drag * 0.55;
-            const wy = TREE_TOP - 28 + sp.vy * drag * 0.55 + bt * bt * 26;
+            const wy = TREE_TOP - 32 + sp.vy * drag * 0.55 + bt * bt * 26;
             const wz = sp.vz * drag * 0.55;
             const rot = rotateY(wx, wz, yaw);
             const pr = project(rot.x, wy, rot.z, scaleFactor);
-            ctx.fillStyle = sp.color;
+            ctx.fillStyle = theme.palette[sp.colorIdx % theme.palette.length];
             ctx.globalAlpha = bAlpha;
             ctx.beginPath();
             ctx.arc(pr.x, pr.y, Math.max(0.8, sp.size * pr.s * bAlpha), 0, Math.PI * 2);
@@ -693,17 +886,17 @@
           ctx.globalAlpha = 1;
         }
 
-        // 8. 6-Pointed Crystalline Snowflake Topper (blooms at 4.4s)
-        if (elapsed >= 4.35) {
-          const bloom = Math.min(1, (elapsed - 4.35) / 0.65);
+        // Fused Topper: Iridescent Crystal Orb + 6-Point Snowflake Crown (5.75s+)
+        if (elapsed >= 5.75) {
+          const bloom = Math.min(1, (elapsed - 5.75) / 0.7);
           const easeOut = 1 - Math.pow(1 - bloom, 3);
-          const topProj = project(0, TREE_TOP - 32, 0, scaleFactor);
+          const topProj = project(0, TREE_TOP - 38, 0, scaleFactor);
           const pulse = 1 + 0.05 * Math.sin(elapsed * 2.8);
-          drawSnowflakeTopper(topProj.x, topProj.y, 38 * topProj.s * easeOut * pulse, easeOut, elapsed * 0.25);
+          drawFusedTopper(topProj.x, topProj.y, 38 * topProj.s * easeOut * pulse, easeOut, elapsed * 0.25, theme);
         }
 
-        // 9. Optional Uploaded Photo Ornaments (sorted back-to-front)
-        if (elapsed >= 5.0 && photoOrnaments.length > 0) {
+        // Optional Uploaded Photo Ornaments (sorted back-to-front)
+        if (elapsed >= 6.4 && photoOrnaments.length > 0) {
           const projectedPhotos = photoOrnaments.map((po) => {
             const rot = rotateY(po.x, po.z, yaw);
             const pr = project(rot.x, po.y, rot.z, scaleFactor);
@@ -713,8 +906,8 @@
           for (const { po, pr } of projectedPhotos) {
             const size = 46 * pr.s;
             ctx.save();
-            ctx.shadowColor = "rgba(125, 211, 252, 0.75)";
-            ctx.shadowBlur = 12;
+            ctx.shadowColor = "rgba(167, 139, 250, 0.78)";
+            ctx.shadowBlur = 14;
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(pr.x - size * 0.54, pr.y - size * 0.54, size * 1.08, size * 1.18);
             ctx.drawImage(po.img, pr.x - size * 0.48, pr.y - size * 0.48, size * 0.96, size * 0.96);
@@ -722,8 +915,8 @@
           }
         }
 
-        // 10. Trigger Cursive "Merry Christmas" Reveal at 5.3s
-        if (elapsed >= 5.3 && !titleRevealed) {
+        // Act 5: Trigger Cursive "Merry Christmas" Reveal at 6.8s
+        if (elapsed >= 6.8 && !titleRevealed) {
           titleRevealed = true;
           titleEl.classList.add("reveal");
         }
